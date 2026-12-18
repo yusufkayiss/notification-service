@@ -30,7 +30,7 @@ Event-driven notification microservice consuming order events via **RabbitMQ** w
 graph TD
     Gateway["API Gateway :8080"] -->|"POST /api/v1/orders"| CoreAPI["ecommerce-core-api :8081"]
     CoreAPI -->|"Publish OrderCreatedEvent + W3C Traceparent"| Exchange["RabbitMQ Exchange"]
-    Exchange -->|"Route Message"| Queue["order.created.queue"]
+    Exchange -->|"Route Message"| Queue["notification.order.created.queue"]
     Queue -->|"AMQP Consume"| Consumer["OrderConsumer<br/>(notification-service :8082)"]
     Consumer -->|"Process & Log"| Email["Simulated Email Notification"]
     Consumer -.->|"128-bit Span Export"| Zipkin["Zipkin Distributed Tracing"]
@@ -42,7 +42,7 @@ graph TD
 
 ## Key Engineering Highlights
 
-- **Asynchronous Event Consumption (`OrderConsumer`):** Decouples notification logging and simulated email dispatch from synchronous order creation using Spring AMQP listeners bound to `order.created.queue`.
+- **Asynchronous Event Consumption (`OrderConsumer`):** Decouples notification logging and simulated email dispatch from synchronous order creation using Spring AMQP listeners bound to `notification.order.created.queue`.
 - **Distributed Tracing:** Configured with **128-bit Brave** tracing and **W3C `traceparent`** context propagation over AMQP headers so asynchronous spans link back to upstream API Gateway and Core API traces in **Zipkin**.
 - **Observability & Profiles:** Exposes `/actuator/health`, `/actuator/info`, and `/actuator/prometheus` metrics, alongside `prod` and `test` Spring profiles.
 - **Container Packaging & CI:** Multi-stage `Dockerfile` and **GitHub Actions** Maven CI pipeline (`ci.yml`) running `./mvnw verify -B` and Docker build verification.

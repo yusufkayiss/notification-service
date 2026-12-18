@@ -30,7 +30,7 @@
 graph TD
     Gateway["API Gateway :8080"] -->|"POST /api/v1/orders"| CoreAPI["ecommerce-core-api :8081"]
     CoreAPI -->|"OrderCreatedEvent + W3C Traceparent"| Exchange["RabbitMQ Exchange"]
-    Exchange -->|"Mesajı Yönlendir"| Queue["order.created.queue"]
+    Exchange -->|"Mesajı Yönlendir"| Queue["notification.order.created.queue"]
     Queue -->|"AMQP Tüketimi"| Consumer["OrderConsumer<br/>(notification-service :8082)"]
     Consumer -->|"İşle & Logla"| Email["Simüle E-posta Bildirimi"]
     Consumer -.->|"128-bit Span Aktarımı"| Zipkin["Zipkin Dağıtık İzleme"]
@@ -42,7 +42,7 @@ graph TD
 
 ## Öne Çıkan Özellikler
 
-- **Asenkron Olay Tüketimi (`OrderConsumer`):** `order.created.queue` kuyruğunu dinleyen Spring AMQP yapısı ile bildirim loglama ve simüle e-posta akışını senkron sipariş onayından ayırır.
+- **Asenkron Olay Tüketimi (`OrderConsumer`):** `notification.order.created.queue` kuyruğunu dinleyen Spring AMQP yapısı ile bildirim loglama ve simüle e-posta akışını senkron sipariş onayından ayırır.
 - **Dağıtık İzleme (Distributed Tracing):** RabbitMQ mesaj başlıkları üzerinden **128-bit Brave** ve **W3C `traceparent`** bağlam yayılımı sağlayarak asenkron işlemleri **Zipkin** üzerinde üst servis izleriyle birleştirir.
 - **Gözlemlenebilirlik ve Profiller:** Prometheus uyumlu `/actuator/prometheus`, `/actuator/health` ve `/actuator/info` uç noktaları ile `prod` ve `test` Spring profillerini destekler.
 - **Konteyner Paketleme ve CI:** Çok aşamalı `Dockerfile` ve `./mvnw verify -B` ile Docker build doğrulaması çalıştıran **GitHub Actions** hattı (`ci.yml`).

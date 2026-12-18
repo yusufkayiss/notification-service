@@ -12,13 +12,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-    public static final String QUEUE_ORDER_CREATED = "order.created.queue";
+    public static final String QUEUE_ORDER_CREATED = "notification.order.created.queue";
     public static final String EXCHANGE_ORDER = "order.exchange";
     public static final String ROUTING_KEY_ORDER_CREATED = "order.created.routingKey";
 
-    public static final String QUEUE_ORDER_DLQ = "order.created.dlq";
+    public static final String QUEUE_ORDER_DLQ = "notification.order.created.dlq";
     public static final String EXCHANGE_ORDER_DLX = "order.dlx";
-    public static final String ROUTING_KEY_ORDER_DLQ = "order.created.dlq.routingKey";
+    public static final String ROUTING_KEY_ORDER_DLQ = "notification.order.created.dlq.routingKey";
 
     @Bean
     public Queue orderCreatedQueue() {
