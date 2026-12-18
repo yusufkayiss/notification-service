@@ -64,7 +64,7 @@ docker compose logs -f notification-service
 ### Yol 2: Tek Başına Docker ile Çalıştırma
 ```bash
 docker build -t notification-service .
-docker run -p 8082:8081 \
+docker run -p 8082:8082 \
   -e SPRING_PROFILES_ACTIVE=prod \
   --name notification-service notification-service
 ```
