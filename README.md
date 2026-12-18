@@ -72,7 +72,7 @@ docker run -p 8082:8081 \
 ### Option 3: Run Locally via Maven
 Ensure RabbitMQ is running locally on port `5672`:
 ```bash
-git clone [https://github.com/yusufkayiss/notification-service.git](https://github.com/yusufkayiss/notification-service.git)
+git clone https://github.com/yusufkayiss/notification-service.git
 cd notification-service
 ./mvnw spring-boot:run
 ```
