@@ -4,7 +4,7 @@
 
 [![Enterprise CI Pipeline](https://github.com/yusufkayiss/notification-service/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yusufkayiss/notification-service/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen?logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen?logo=springboot)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-Spring%20AMQP-FF6600?logo=rabbitmq)
 ![Tracing](https://img.shields.io/badge/Tracing-128--bit%20Brave%20%26%20Zipkin-blueviolet)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)
@@ -13,16 +13,16 @@
 
 ## Genel Bakış
 
-`notification-service`, **Java 21** ve **Spring Boot 4.1** (Spring AMQP) ile geliştirilmiş olay güdümlü (event-driven) bildirim mikroservisidir. `ecommerce-core-api` tarafından **RabbitMQ** üzerine yayınlanan `OrderCreatedEvent` mesajlarını tüketerek sipariş onay loglarını ve e-posta bildirim simülasyonunu ana sipariş akışını bloklamadan asenkron yürütür.
+`notification-service`, **Java 21** ve **Spring Boot 4.2.1** (Spring AMQP) ile geliştirilmiş olay güdümlü (event-driven) bildirim mikroservisidir. `ecommerce-core-api` tarafından **RabbitMQ** üzerine yayınlanan `OrderCreatedEvent` mesajlarını tüketerek sipariş onay loglarını ve e-posta bildirim simülasyonunu ana sipariş akışını bloklamadan asenkron yürütür.
 
 ## Mikroservis Ekosistemi
 
 | Servis | GitHub Deposu | Port | Teknoloji Yığını & Sorumluluk |
 | :--- | :--- | :---: | :--- |
-| **API Gateway** | [`api-gateway`](https://github.com/yusufkayiss/api-gateway) | `8080` | `Java 21`, `Spring Cloud Gateway`, `Redis`, `Resilience4j`<br>Giriş noktası, JWT doğrulama, `X-User-Id` enjeksiyonu, Rate Limiting ve Circuit Breaker. |
-| **Core Domain API** | [`ecommerce-core-api`](https://github.com/yusufkayiss/ecommerce-core-api) | `8081` | `Java 17`, `Spring Boot 3.2`, `PostgreSQL`, `Redis`, `Elasticsearch`, `RabbitMQ`<br>Auth/RBAC, Katalog, Arama, Sepet, Transactional Outbox ve Saga Stok Orkestratörü. |
-| **Notification Service** | [`notification-service`](https://github.com/yusufkayiss/notification-service) | `8082` | `Java 21`, `Spring Boot 4.1`, `RabbitMQ`, `Brave/Zipkin`<br>Sipariş olaylarını dinleyip bildirim loglama ve simüle e-posta akışı. |
-| **Payment Service** | [`payment-service`](https://github.com/yusufkayiss/payment-service) | `8083` | `Java 21`, `Spring Boot 3.2`, `PostgreSQL`, `Flyway`, `RabbitMQ`<br>Idempotent ödeme işleme, Transactional Outbox ve Saga telafi (compensation) olayları. |
+| **API Gateway** | [`api-gateway`](https://github.com/yusufkayiss/api-gateway) | `8080` | `Java 21`, `Spring Boot 4.2.1`, `Spring Cloud Gateway 2026.0.1`, `Redis`, `Resilience4j`<br>Giriş noktası, JWT doğrulama, `X-User-Id` enjeksiyonu, Rate Limiting ve Circuit Breaker. |
+| **Core Domain API** | [`ecommerce-core-api`](https://github.com/yusufkayiss/ecommerce-core-api) | `8081` | `Java 21`, `Spring Boot 4.2.1`, `PostgreSQL`, `Redis`, `Elasticsearch`, `RabbitMQ`<br>Auth/RBAC, Katalog, Arama, Sepet, Transactional Outbox ve Saga Stok Orkestratörü. |
+| **Notification Service** | [`notification-service`](https://github.com/yusufkayiss/notification-service) | `8082` | `Java 21`, `Spring Boot 4.2.1`, `RabbitMQ`, `Brave/Zipkin`<br>Sipariş olaylarını dinleyip bildirim loglama ve simüle e-posta akışı. |
+| **Payment Service** | [`payment-service`](https://github.com/yusufkayiss/payment-service) | `8083` | `Java 21`, `Spring Boot 4.2.1`, `PostgreSQL`, `Flyway`, `RabbitMQ`<br>Idempotent ödeme işleme, Transactional Outbox ve Saga telafi (compensation) olayları. |
 
 ## Mimari & Olay Akışı
 
@@ -50,7 +50,7 @@ graph TD
 ## Kurulum ve Çalıştırma
 
 ### Yol 1: Docker Compose ile Çalıştırma
-`ecommerce-core-api/compose.yaml` içinde şu an tanımlı üç mikroservis deposu (`api-gateway`, `ecommerce-core-api`, `notification-service`) aynı ana klasörde klonlanmış olmalıdır. (`payment-service` henüz `compose.yaml` dosyasına dahil değildir.) `ecommerce-core-api` dizininden:
+`ecommerce-core-api/compose.yaml` içinde tanımlı dört mikroservis deposu (`api-gateway`, `ecommerce-core-api`, `notification-service` ve `payment-service`) aynı ana klasörde klonlanmış olmalıdır. `ecommerce-core-api` dizininden:
 
 ```bash
 docker compose up --build -d

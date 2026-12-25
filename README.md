@@ -4,7 +4,7 @@
 
 [![Enterprise CI Pipeline](https://github.com/yusufkayiss/notification-service/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yusufkayiss/notification-service/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen?logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen?logo=springboot)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-Spring%20AMQP-FF6600?logo=rabbitmq)
 ![Tracing](https://img.shields.io/badge/Tracing-128--bit%20Brave%20%26%20Zipkin-blueviolet)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)
@@ -13,16 +13,16 @@ Event-driven notification microservice consuming order events via **RabbitMQ** w
 
 ## Overview
 
-`notification-service` is an asynchronous microservice built with **Java 21** and **Spring Boot 4.1** (Spring AMQP). It consumes `OrderCreatedEvent` messages published by `ecommerce-core-api` through **RabbitMQ** and runs customer notification workflows (order confirmation logging and simulated email dispatch) without blocking core checkout requests.
+`notification-service` is an asynchronous microservice built with **Java 21** and **Spring Boot 4.2.1** (Spring AMQP). It consumes `OrderCreatedEvent` messages published by `ecommerce-core-api` through **RabbitMQ** and runs customer notification workflows (order confirmation logging and simulated email dispatch) without blocking core checkout requests.
 
 ## Microservices Ecosystem
 
 | Service | Repository | Port | Stack & Responsibility |
 | :--- | :--- | :---: | :--- |
-| **API Gateway** | [`api-gateway`](https://github.com/yusufkayiss/api-gateway) | `8080` | `Java 21`, `Spring Cloud Gateway`, `Redis`, `Resilience4j`<br>Entry point, JWT validation, `X-User-Id` propagation, Rate Limiting & Circuit Breaker. |
-| **Core Domain API** | [`ecommerce-core-api`](https://github.com/yusufkayiss/ecommerce-core-api) | `8081` | `Java 17`, `Spring Boot 3.2`, `PostgreSQL`, `Redis`, `Elasticsearch`, `RabbitMQ`<br>Auth/RBAC, Catalog, Search, Cart, Transactional Outbox & Saga Inventory Orchestrator. |
-| **Notification Service** | [`notification-service`](https://github.com/yusufkayiss/notification-service) | `8082` | `Java 21`, `Spring Boot 4.1`, `RabbitMQ`, `Brave/Zipkin`<br>Asynchronous consumer listening to order events for notification logging and simulated email dispatch. |
-| **Payment Service** | [`payment-service`](https://github.com/yusufkayiss/payment-service) | `8083` | `Java 21`, `Spring Boot 3.2`, `PostgreSQL`, `Flyway`, `RabbitMQ`<br>Idempotent payment processing, Transactional Outbox & Saga compensation events. |
+| **API Gateway** | [`api-gateway`](https://github.com/yusufkayiss/api-gateway) | `8080` | `Java 21`, `Spring Boot 4.2.1`, `Spring Cloud Gateway 2026.0.1`, `Redis`, `Resilience4j`<br>Entry point, JWT validation, `X-User-Id` propagation, Rate Limiting & Circuit Breaker. |
+| **Core Domain API** | [`ecommerce-core-api`](https://github.com/yusufkayiss/ecommerce-core-api) | `8081` | `Java 21`, `Spring Boot 4.2.1`, `PostgreSQL`, `Redis`, `Elasticsearch`, `RabbitMQ`<br>Auth/RBAC, Catalog, Search, Cart, Transactional Outbox & Saga Inventory Orchestrator. |
+| **Notification Service** | [`notification-service`](https://github.com/yusufkayiss/notification-service) | `8082` | `Java 21`, `Spring Boot 4.2.1`, `RabbitMQ`, `Brave/Zipkin`<br>Asynchronous consumer listening to order events for notification logging and simulated email dispatch. |
+| **Payment Service** | [`payment-service`](https://github.com/yusufkayiss/payment-service) | `8083` | `Java 21`, `Spring Boot 4.2.1`, `PostgreSQL`, `Flyway`, `RabbitMQ`<br>Idempotent payment processing, Transactional Outbox & Saga compensation events. |
 
 ## Architecture & Event Flow
 
@@ -50,7 +50,7 @@ graph TD
 ## Getting Started
 
 ### Option 1: Run Platform via Docker Compose
-The three services currently defined in `ecommerce-core-api/compose.yaml` (`api-gateway`, `ecommerce-core-api`, and `notification-service`) should be cloned into the same parent folder. (`payment-service` is not yet included in `compose.yaml`.) From the `ecommerce-core-api` directory:
+The four services defined in `ecommerce-core-api/compose.yaml` (`api-gateway`, `ecommerce-core-api`, `notification-service`, and `payment-service`) should be cloned into the same parent folder. From the `ecommerce-core-api` directory:
 
 ```bash
 docker compose up --build -d
